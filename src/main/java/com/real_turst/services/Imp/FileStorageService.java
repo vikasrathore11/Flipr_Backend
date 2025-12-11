@@ -26,6 +26,6 @@ public class FileStorageService {
 
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-        return "/uploads/" + fileName; // URL to show image later
+        return "/uploads/" + fileName;
     }
 }

@@ -12,6 +12,7 @@ import com.real_turst.services.ProjectsService;
 import com.real_turst.services.SubscriberService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@CrossOrigin(origins = "http://localhost:5174")
+
+
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -90,9 +92,7 @@ public class AdminController {
         } catch (Exception e) {
             return new ResponseEntity<>("Invalid project JSON format", HttpStatus.BAD_REQUEST);
         }
-
         Project updatedProject = projectsService.updateProject(id, project, image);
-
         return new ResponseEntity<>(updatedProject, HttpStatus.OK);
     }
 
@@ -129,14 +129,6 @@ public class AdminController {
         return new ResponseEntity<>("Deleted Successfully", HttpStatus.OK);
     }
 
-
-
-
-
-
-
-
-
     // Clients CRUD
 
     @PutMapping(value = "/clients/{id}", consumes = {"multipart/form-data"})
@@ -157,7 +149,6 @@ public class AdminController {
         Client updated = clientService.updateClient(id, client, image);
         return new ResponseEntity<>(updated, HttpStatus.OK);
     }
-
 
     @GetMapping("/clients")
     public ResponseEntity<List<Client>> getAllClients(HttpServletRequest request) {
@@ -186,7 +177,6 @@ public class AdminController {
             @RequestPart("client") String clientJson,
             @RequestPart(value = "image", required = false) MultipartFile image) {
 
-        // Convert JSON to Object
         ObjectMapper mapper = new ObjectMapper();
         Client client;
 
